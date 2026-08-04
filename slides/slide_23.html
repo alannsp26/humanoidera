@@ -1,0 +1,150 @@
+<html lang="en"><head>
+<style data-fouc-fix>html{visibility:hidden !important}body{opacity:0 !important}</style>
+<script data-fouc-fix>
+(function(){
+  var revealed = false;
+  function reveal(){
+    if(revealed) return;
+    revealed = true;
+    var s=document.querySelector('style[data-fouc-fix]');
+    if(s) s.parentNode.removeChild(s);
+    if(document.documentElement) document.documentElement.style.visibility='visible';
+    if(document.body) document.body.style.opacity='1';
+
+    try { parent.postMessage({type:'fonts-ready', src: location.href}, '*'); } catch(e){}
+    window.__fontsReady = true;
+  }
+
+  var fontsReady = false;
+  var windowLoaded = false;
+  function check(){ if(fontsReady && windowLoaded) reveal(); }
+
+  if(document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ fontsReady = true; check(); });
+  } else {
+    fontsReady = true;
+  }
+
+  window.addEventListener('load', function(){ windowLoaded = true; check(); });
+
+  if(document.fonts && document.fonts.load){
+    var fonts=['400 16px "Space Grotesk"','500 16px "Space Grotesk"','600 16px "Space Grotesk"','700 16px "Space Grotesk"','300 16px "Inter"','400 16px "Inter"','500 16px "Inter"','600 16px "Inter"','700 16px "Inter"','400 16px "JetBrains Mono"','500 16px "JetBrains Mono"','700 16px "JetBrains Mono"'];
+    Promise.all(fonts.map(function(f){ return document.fonts.load(f); })).then(function(){
+      if(document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function(){ fontsReady = true; check(); });
+      } else {
+        fontsReady = true; check();
+      }
+    }).catch(function(){ fontsReady = true; check(); });
+  }
+
+  setTimeout(reveal, 5000);
+})();
+</script>
+<meta charset="UTF-8">
+<title>Embodiment Mismatch</title>
+<script src="https://artifacts-cdn.chatglm.site/https://cdn.tailwindcss.com" data-z-original-src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://artifacts-cdn.chatglm.site/https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" data-z-original-href="https://fonts.googleapis.com/icon?family=Material+Icons"><link rel="stylesheet" href="global.css"><style>
+  .slide-23 { width:1280px; height:720px; background:#0a0a0a; color:#fff; position:relative; overflow:hidden; padding:0; font-family:'Inter',sans-serif; }
+  .grid-bg { position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:48px 48px; }
+  .scanlines { position:absolute; inset:0; z-index:2; pointer-events:none;
+    background-image:repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(255,106,0,0.022) 3px, rgba(255,106,0,0.022) 4px); }
+  .glow-c { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:700px; height:500px; border-radius:50%;
+    background:radial-gradient(ellipse, rgba(255,106,0,0.12) 0%, transparent 60%); filter:blur(50px); z-index:1; pointer-events:none; animation: blob-breathe 5s ease-in-out infinite; }
+
+  .panel-action {
+    position:absolute; top:32px; left:32px; width:64%; height:44%; z-index:3;
+    padding:36px 48px 28px 56px;
+    display:flex; flex-direction:column; justify-content:center; gap:12px;
+    background:rgba(28,28,28,0.95); border:2px solid rgba(255,106,0,0.6);
+    box-shadow:0 0 24px rgba(255,106,0,0.1);
+  }
+  .panel-reach {
+    position:absolute; bottom:32px; right:32px; width:64%; height:44%; z-index:3;
+    padding:28px 56px 36px 48px;
+    display:flex; flex-direction:column; justify-content:center; gap:12px; align-items:flex-end; text-align:right;
+    background:rgba(28,28,28,0.95); border:2px solid rgba(255,106,0,0.6);
+    box-shadow:0 0 24px rgba(255,106,0,0.1);
+  }
+  .panel-num { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:56px; color:#ff6a00; line-height:0.9; text-shadow:0 0 18px rgba(255,106,0,0.4); letter-spacing:-0.04em; }
+  .panel-title { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:32px; color:#fff; line-height:1.1; }
+  .panel-desc { font-family:'Inter',sans-serif; font-size:20px; color:rgba(255,255,255,0.85); line-height:1.5; max-width:440px; }
+  .panel-desc .acc { color:#ff8c2b; font-weight:600; }
+
+  .zigzag-shape {
+    position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:#0d0600;
+
+    clip-path: polygon(
+      52% 0%,
+      47.3% 16.7%,
+      50.5% 33.3%,
+      44.2% 50%,
+      47.3% 66.7%,
+      41.1% 100%,
+      52% 100%,
+      58.3% 66.7%,
+      55.2% 50%,
+      61.4% 33.3%,
+      58.3% 16.7%,
+      63% 0%
+    );
+  }
+  .zigzag-shape svg { width:1280px; height:720px; display:block; }
+
+  .headline { position:absolute; bottom:48px; left:72px; z-index:5;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:48px; line-height:1.0; letter-spacing:-0.03em; color:#fff; }
+  .headline .pop { color:#ff6a00; text-shadow:0 0 24px rgba(255,106,0,0.6); }
+</style></head>
+<body>
+<div class="slide-23">
+  <div class="grid-bg" data-decor=""></div>
+  <div class="scanlines" data-decor=""></div>
+  <div class="glow-c" data-decor=""></div>
+
+  <img src="assets/images/slide_24_1.png" style="position: absolute; bottom: 0px; left: 0px; width: 692px; height: 529px; object-fit: contain; z-index: 4; box-sizing: border-box; transform: translate(-112.14px, 52.18px);" class="">
+
+  <img src="assets/images/slide_24_2.png" style="position: absolute; top: 0px; right: 0px; width: 745px; height: 558px; object-fit: contain; z-index: 4; box-sizing: border-box; transform: translate(135.83px, -2.61px);" class="">
+
+  <div class="panel-action" style="box-sizing: border-box; width: 671px; height: 327px; transform: translate(-4px, 0px);">
+    <div class="panel-num">01</div>
+    <div class="panel-title">Action Spaces</div>
+    <div class="panel-desc" style="box-sizing: border-box; width: 390px; height: 154px; transform: translate(0px, -4px);">If 2 robots have 2 different degree of freedom, their models are <span class="acc">fundamentally incompatible</span> with each other.</div>
+  </div>
+
+  <div class="panel-reach" style="box-sizing: border-box; width: 616px; height: 292px; transform: translate(25px, 25px);">
+    <div class="panel-num">02</div>
+    <div class="panel-title">Reachability Gap</div>
+    <div class="panel-desc" style="box-sizing: border-box; width: 600px; height: 123px; transform: translate(17px, 0px);">Each robot's set of joints have their own constraints, <span class="acc">physically preventing model training</span> from generalizing to different robots.</div>
+  </div>
+
+  <div class="zigzag-shape">
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
+
+      <polyline points="666,0 606,120 646,240 566,360 606,480 526,720" fill="none" stroke="rgba(255,106,0,0.8)" stroke-width="3.1" style="filter:drop-shadow(0 0 6px rgba(255,106,0,0.5));"></polyline>
+
+      <polyline points="806,0 746,120 786,240 706,360 746,480 666,720" fill="none" stroke="rgba(255,106,0,0.8)" stroke-width="3.1" style="filter:drop-shadow(0 0 6px rgba(255,106,0,0.5));"></polyline>
+
+      <circle r="3" fill="rgba(255,106,0,0.9)">
+        <animateMotion dur="5s" repeatCount="indefinite" path="M 736,0 L 676,120 L 716,240 L 636,360 L 676,480 L 596,720"></animateMotion>
+      </circle>
+      <circle r="2.5" fill="rgba(255,140,43,0.8)">
+        <animateMotion dur="5s" begin="1.7s" repeatCount="indefinite" path="M 736,0 L 676,120 L 716,240 L 636,360 L 676,480 L 596,720"></animateMotion>
+      </circle>
+      <circle r="2" fill="rgba(255,106,0,0.6)">
+        <animateMotion dur="5s" begin="3.3s" repeatCount="indefinite" path="M 736,0 L 676,120 L 716,240 L 636,360 L 676,480 L 596,720"></animateMotion>
+      </circle>
+    </svg>
+  </div>
+
+  <div class="headline" style="box-sizing: border-box; width: 390px; height: 67px; transform: translate(228.34px, -58.5px);">The&nbsp;<span class="pop" style="transform: translate(53.66px, -28.79px);"><br>Mismatch&nbsp;</span><div class="">Problem</div></div>
+</div>
+
+<aside data-notes="" class="hidden">
+Embodiment mismatch is the core data problem in humanoid robotics. Two issues. First, action spaces: if two robots have different degrees of freedom, their action spaces would also be of different dimension, resulting in their vectors becoming meaningless when compared to each other. Second, reachability gap: each robot joint has different physical constraints that need to be respected, resulting in different spatial dead zones for different robots.
+</aside>
+
+</body></html>

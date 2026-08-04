@@ -1,0 +1,11 @@
+@import url('assets/fonts.css');
+
+:root {
+  --bg: #0a0a0a;
+  --orange: #ff6a00;
+  --orange-light: #ff8c2b;
+  --white: #ffffff;
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-num: 'JetBrains Mono', monospace;
+}

@@ -1,0 +1,224 @@
+<html lang="en"><head>
+<style data-fouc-fix>html{visibility:hidden !important}body{opacity:0 !important}</style>
+<script data-fouc-fix>
+(function(){
+  var revealed = false;
+  function reveal(){
+    if(revealed) return;
+    revealed = true;
+    var s=document.querySelector('style[data-fouc-fix]');
+    if(s) s.parentNode.removeChild(s);
+    if(document.documentElement) document.documentElement.style.visibility='visible';
+    if(document.body) document.body.style.opacity='1';
+    try { parent.postMessage({type:'fonts-ready', src: location.href}, '*'); } catch(e){}
+    window.__fontsReady = true;
+  }
+  var fontsReady = false;
+  var windowLoaded = false;
+  function check(){ if(fontsReady && windowLoaded) reveal(); }
+  if(document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ fontsReady = true; check(); });
+  } else {
+    fontsReady = true;
+  }
+  window.addEventListener('load', function(){ windowLoaded = true; check(); });
+  if(document.fonts && document.fonts.load){
+    var fonts=['400 16px "Space Grotesk"','500 16px "Space Grotesk"','600 16px "Space Grotesk"','700 16px "Space Grotesk"','300 16px "Inter"','400 16px "Inter"','500 16px "Inter"','600 16px "Inter"','700 16px "Inter"','400 16px "JetBrains Mono"','500 16px "JetBrains Mono"','700 16px "JetBrains Mono"'];
+    Promise.all(fonts.map(function(f){ return document.fonts.load(f); })).then(function(){
+      if(document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function(){ fontsReady = true; check(); });
+      } else {
+        fontsReady = true; check();
+      }
+    }).catch(function(){ fontsReady = true; check(); });
+  }
+  setTimeout(reveal, 5000);
+})();
+</script>
+<meta charset="UTF-8">
+<title>Capital Velocity &amp; Market Anchor</title>
+<script src="https://artifacts-cdn.chatglm.site/https://cdn.tailwindcss.com" data-z-original-src="https://cdn.tailwindcss.com"></script>
+<link href="https://artifacts-cdn.chatglm.site/https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" data-z-original-href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="global.css">
+<style>
+  .slide-5 { width:1280px; height:720px; background:#0a0a0a; color:#fff; position:relative; overflow:hidden; padding:24px 64px 24px; font-family:'Inter',sans-serif; box-sizing:border-box; }
+  .grid-bg { position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:48px 48px; }
+  .glow-tl { position:absolute; left:-120px; top:-120px; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,106,0,0.18) 0%, transparent 60%); filter:blur(40px); z-index:1; pointer-events:none; animation: blob-breathe 5s ease-in-out infinite; }
+  .scanlines { position:absolute; inset:0; z-index:2; pointer-events:none;
+    background-image:repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(255,106,0,0.022) 3px, rgba(255,106,0,0.022) 4px); }
+  .headline { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:44px; line-height:1.05; letter-spacing:-0.025em; color:#fff; position:relative; z-index:5; }
+  .pop { color:#ff6a00; text-shadow:0 0 22px rgba(255,106,0,0.6); }
+  .accent-bar-c { width:72px; height:3px; background:#ff6a00; box-shadow:0 0 12px rgba(255,106,0,0.7); margin:10px 0 12px; position:relative; z-index:5; }
+
+  .panels { position:relative; z-index:5; display:grid; grid-template-columns:1fr 1fr; gap:24px; height:581px; }
+  .panel { padding:10px 20px; background:rgba(24,24,24,0.4); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,106,0,0); position:relative; box-sizing:border-box; min-height:0; overflow:hidden; }
+  .panel.accent { border-color:rgba(255,106,0,0); background:rgba(255,106,0,0.03); box-shadow:0 0 24px rgba(255,106,0,0.1); }
+  .panel::before, .panel::after { content:""; position:absolute; width:14px; height:14px; pointer-events:none; border-color:rgba(255,106,0,0.6); }
+  .panel::before { top:-1px; left:-1px; border-top:2px solid rgba(255,106,0,0.6); border-left:2px solid rgba(255,106,0,0.6); }
+  .panel::after { bottom:-1px; right:-1px; border-bottom:2px solid rgba(255,106,0,0.6); border-right:2px solid rgba(255,106,0,0.6); }
+
+  .hero-stat { margin-bottom:14px; }
+  .hero-val { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:72px; color:#ff6a00; line-height:0.9;
+    text-shadow:0 0 30px rgba(255,106,0,0.6), 0 0 70px rgba(255,106,0,0.3); letter-spacing:-0.05em; }
+  .hero-lbl { font-family:'Inter',sans-serif; font-size:22px; color:rgba(255,255,255,0.85); line-height:1.35; margin-top:6px; }
+
+  .pie-row { display:flex; align-items:center; gap:50px; margin-top:12px; padding:10px 8px; position:relative; }
+  .pie-wrap { width:150px; height:150px; flex-shrink:0; position:relative; overflow:visible; }
+  .pie-wrap svg { width:170px; height:170px; position:absolute; top:-10px; left:-10px; overflow:visible; filter:drop-shadow(0 0 10px rgba(255,106,0,0.5)); }
+  .pie-wrap svg circle.slice { transition:none; }
+  .pie-legend { flex:1; display:flex; flex-direction:column; gap:9px; }
+  .legend-item { display:flex; align-items:baseline; gap:10px; font-family:'Inter',sans-serif; }
+  .legend-swatch { width:10px; height:10px; border-radius:2px; flex-shrink:0; align-self:center; }
+  .legend-name { font-family:'JetBrains Mono',monospace; font-size:16px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.92); min-width:84px; }
+  .legend-pct { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:20px; color:#ff8c2b; min-width:52px; }
+  .legend-val { font-family:'JetBrains Mono',monospace; font-size:16px; color:rgba(255,255,255,0.7); }
+
+  .oligo-viz { display:flex; align-items:center; gap:24px;}
+  .oligo-stats { flex:1; display:flex; flex-direction:column; gap:18px; }
+  .oligo-stat .v { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:48px; color:#ff6a00; line-height:1; text-shadow:0 0 30px rgba(255,106,0,0.6), 0 0 70px rgba(255,106,0,0.3); }
+  .oligo-stat .l { font-family:'Inter',sans-serif; font-size:16px; color:rgba(255,255,255,0.85); margin-top:6px; line-height:1.35; }
+
+  .logo-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto 1fr 1fr auto 1fr; gap:8px; height:100%; }
+  .subpanel-bg { background:rgba(255,106,0,0.12); border:1px solid rgba(255,106,0,0.35); border-radius:3px; z-index:0; }
+  .logo-subpanel-title { font-family:'JetBrains Mono',monospace; font-weight:500; font-size:28px; letter-spacing:0.02em; color:#ff6a00; text-shadow:0 0 22px rgba(255,106,0,0.6); text-align:center; z-index:1; align-self:center; padding:4px 0; }
+  .logo-cell { display:flex; align-items:center; justify-content:center; z-index:1; min-height:0; }
+  .logo-cell img { width:200px; height:auto; max-height:100%; object-fit:contain; filter:brightness(0) invert(1); }
+  .logo-cell img.logo-xl { width:325px; max-height:none; max-width:none; flex-shrink:0; }
+
+  .takeaway { position:relative; z-index:5; margin-top:16px; padding:14px 20px;
+    background:rgba(255,106,0,0.06); border-left:4px solid #ff6a00; display:flex; align-items:center; gap:14px; box-sizing:border-box; }
+  .takeaway .ico { color:#ff8c2b; font-size:26px; }
+  .takeaway .txt { font-family:'Inter',sans-serif; font-size:18px; color:#fff; line-height:1.3; }
+  .takeaway .txt .acc { color:#ff8c2b; font-weight:600; }
+
+  .source-line { position:absolute; bottom:8px; left:64px; right:64px; z-index:5; font-family:'Inter',sans-serif; font-size:16px;
+    color:rgba(180,180,180,0.7); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(180,180,180,0.5); }
+
+  .decor-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .decor-stat { padding:12px 14px; background:rgba(255,255,255,0.03); border-left:3px solid rgba(255,106,0,0.5); box-sizing:border-box; display:flex; flex-direction:column; gap:4px; }
+  .decor-stat .v { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:32px; color:#ff8c2b; line-height:1; text-shadow:0 0 16px rgba(255,106,0,0.4); }
+  .decor-stat .l { font-family:'Inter',sans-serif; font-size:14px; color:rgba(255,255,255,0.85); line-height:1.3; }
+</style>
+</head>
+<body>
+<div class="slide-5">
+  <div class="grid-bg" data-decor=""></div>
+  <div class="glow-tl" data-decor=""></div>
+  <div class="scanlines" data-decor=""></div>
+
+  <h1 class="headline">A three players <span class="pop">multi-billion dollar</span> industry.</h1>
+  <div class="accent-bar-c" data-decor=""></div>
+
+  <div class="panels">
+
+    <div class="panel accent">
+      <div class="hero-stat">
+        <div class="hero-val">US$8.6B</div>
+        <div class="hero-lbl">Cumulative global equity funding</div>
+      </div>
+      <div class="pie-row">
+        <div class="pie-wrap">
+          <svg viewBox="0 0 42 42" aria-hidden="true" style="overflow:visible;">
+            <circle cx="21" cy="21" r="15.915" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+            <!-- Slices — stroke-width=12, gaps removed (dasharray matches true %) so glow is continuous -->
+            <circle class="slice" cx="21" cy="21" r="15.915" fill="none" stroke="#ff6a00" stroke-width="12"
+              stroke-dasharray="40 60" stroke-dashoffset="25.5" transform="rotate(-90 21 21)"/>
+            <circle class="slice" cx="21" cy="21" r="15.915" fill="none" stroke="#ff8c2b" stroke-width="12"
+              stroke-dasharray="38 62" stroke-dashoffset="-14.5" transform="rotate(-90 21 21)"/>
+            <circle class="slice" cx="21" cy="21" r="15.915" fill="none" stroke="#8b3a00" stroke-width="12"
+              stroke-dasharray="20 80" stroke-dashoffset="-52.5" transform="rotate(-90 21 21)"/>
+            <circle class="slice" cx="21" cy="21" r="15.915" fill="none" stroke="#6b7280" stroke-width="12"
+              stroke-dasharray="2 98" stroke-dashoffset="-72.5" transform="rotate(-90 21 21)"/>
+
+            <!-- Radial dividers — stroke-width=0.75, realigned for new ring edges
+                 (innerR=9.915, outerR=21.915 since slice stroke-width is now 12).
+                 Coordinates computed via getPointAtLength + rotate(-90 21 21). -->
+            <g stroke="#fff" stroke-width="0.75" stroke-linecap="butt">
+              <line x1="28.8445" y1="14.9361" x2="38.3387" y2="7.5971"/>   <!-- China → US -->
+              <line x1="19.5028" y1="30.8013" x2="17.6906" y2="42.6637"/>  <!-- US → Germany -->
+              <line x1="11.1987" y1="22.4972" x2="-0.6637" y2="24.3094"/>  <!-- Germany → Other -->
+              <line x1="11.0894" y1="21.2937" x2="-0.9054" y2="21.6493"/>  <!-- Other → China -->
+            </g>
+            </svg>
+        </div>
+        <div class="pie-legend">
+          <div class="legend-item">
+            <span class="legend-swatch" style="background:#ff6a00; box-shadow:0 0 6px rgba(255,106,0,0.6);"></span>
+            <span class="legend-name">China</span>
+            <span class="legend-pct">40%</span>
+            <span class="legend-val">US$3.5B</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background:#ff8c2b;"></span>
+            <span class="legend-name">USA</span>
+            <span class="legend-pct">38%</span>
+            <span class="legend-val">US$3.2B</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background:#8b3a00;"></span>
+            <span class="legend-name">Germany</span>
+            <span class="legend-pct">20%</span>
+            <span class="legend-val">US$1.7B</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background:#6b7280;"></span>
+            <span class="legend-name">Other</span>
+            <span class="legend-pct">2%</span>
+            <span class="legend-val">US$0.2B</span>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway">
+        <i class="material-icons ico">trending_up</i>
+        <div class="txt"><span class="acc">91% of all capital</span> arrived in the last 30 months.</div>
+      </div>
+      <div class="oligo-viz">
+        <svg viewBox="0 0 120 120" width="180" height="180" style="overflow:visible;">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16"></circle>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#ff6a00" stroke-width="16" stroke-dasharray="235 301" stroke-dashoffset="0" transform="rotate(-90 60 60)" stroke-linecap="round" style="filter:drop-shadow(0 0 8px rgba(255,106,0,0.5));"></circle>
+          <text x="60" y="56" text-anchor="middle" fill="#ff8c2b" font-family="JetBrains Mono" font-size="24" font-weight="700">78%</text>
+          <text x="60" y="74" text-anchor="middle" fill="rgba(255,255,255,1)" font-family="JetBrains Mono" font-size="8" letter-spacing="1">OF CAPITAL</text>
+        </svg>
+        <div class="oligo-stats">
+          <div class="oligo-stat">
+            <div class="v">6</div>
+            <div class="l">Companies control 78% of all capital</div>
+          </div>
+          <div class="oligo-stat">
+            <div class="v">170+</div>
+            <div class="l">Firms split the remaining 22%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel accent">
+      <div class="logo-grid">
+        <div class="subpanel-bg" style="grid-column:1; grid-row:1 / 6;"></div>
+        <div class="subpanel-bg" style="grid-column:2; grid-row:1 / 4;"></div>
+        <div class="subpanel-bg" style="grid-column:2; grid-row:4 / 6;"></div>
+        <div class="logo-subpanel-title" style="grid-column:1; grid-row:1;">CHINA</div>
+        <div class="logo-subpanel-title" style="grid-column:2; grid-row:1;">USA</div>
+        <div class="logo-subpanel-title" style="grid-column:2; grid-row:4;">GERMANY</div>
+        <div class="logo-cell" style="grid-column:1; grid-row:2;"><img src="assets/images/icons/galbot_logo.png" alt="Galbot"></div>
+        <div class="logo-cell" style="grid-column:2; grid-row:2;"><img src="assets/images/icons/figure_logo.png" alt="Figure AI" class="logo-xl"></div>
+        <div class="logo-cell" style="grid-column:1; grid-row:3; transform:translateY(20px);"><img src="assets/images/icons/robotera_logo.png" alt="Robotera"></div>
+        <div class="logo-cell" style="grid-column:2; grid-row:3; transform:translateY(20px);"><img src="assets/images/icons/apptronik_logo.png" alt="Apptronik"></div>
+        <div class="logo-cell" style="grid-column:1; grid-row:5; transform:translateY(-25px);"><img src="assets/images/icons/spiritai_logo.png" alt="SpiritAI"></div>
+        <div class="logo-cell" style="grid-column:2; grid-row:5; transform:translateY(-25px);"><img src="assets/images/icons/neura_logo.svg" alt="Neura Robotics"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="source-line">Sources: Tracxn, PitchBook, Silicon Valley Robotics Center</div>
+</div>
+
+<aside data-notes="" class="hidden">
+Two numbers anchor the entire thesis. First, capital velocity. Cumulative global equity funding into humanoid robotics has hit eight-point-six billion dollars. That capital is concentrated in three markets playing completely different games. China leads with three-point-five billion — forty percent — state-led and auto-centric. The United States follows with three-point-two billion — thirty-eight percent — entirely platform-led. Germany has one-point-seven billion — twenty percent — but almost entirely concentrated in a single company, Neura Robotics. The remaining two percent is spread across the rest of the world. Ninety-one percent of all capital in the history of this industry arrived in the last thirty months. This is an exponential compound curve, not a slow academic evolution. Second, the market anchor. Goldman Sachs issued a definitive six-fold upward revision of its 2035 TAM from six billion to thirty-eight billion, projecting one-point-four million annual unit shipments. The bank's modeling explicitly expects humanoids to resolve four percent of the US manufacturing labor shortage by 2030.
+</aside>
+
+</body></html>

@@ -1,0 +1,125 @@
+<html lang="en"><head>
+<style data-fouc-fix>html{visibility:hidden !important}body{opacity:0 !important}</style>
+<script data-fouc-fix>
+(function(){
+  var revealed = false;
+  function reveal(){
+    if(revealed) return;
+    revealed = true;
+    var s=document.querySelector('style[data-fouc-fix]');
+    if(s) s.parentNode.removeChild(s);
+    if(document.documentElement) document.documentElement.style.visibility='visible';
+    if(document.body) document.body.style.opacity='1';
+
+    try { parent.postMessage({type:'fonts-ready', src: location.href}, '*'); } catch(e){}
+    window.__fontsReady = true;
+  }
+
+  var fontsReady = false;
+  var windowLoaded = false;
+  function check(){ if(fontsReady && windowLoaded) reveal(); }
+
+  if(document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ fontsReady = true; check(); });
+  } else {
+    fontsReady = true;
+  }
+
+  window.addEventListener('load', function(){ windowLoaded = true; check(); });
+
+  if(document.fonts && document.fonts.load){
+    var fonts=['400 16px "Space Grotesk"','500 16px "Space Grotesk"','600 16px "Space Grotesk"','700 16px "Space Grotesk"','300 16px "Inter"','400 16px "Inter"','500 16px "Inter"','600 16px "Inter"','700 16px "Inter"','400 16px "JetBrains Mono"','500 16px "JetBrains Mono"','700 16px "JetBrains Mono"'];
+    Promise.all(fonts.map(function(f){ return document.fonts.load(f); })).then(function(){
+      if(document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function(){ fontsReady = true; check(); });
+      } else {
+        fontsReady = true; check();
+      }
+    }).catch(function(){ fontsReady = true; check(); });
+  }
+
+  setTimeout(reveal, 5000);
+})();
+</script>
+<meta charset="UTF-8">
+<title>Section 05 — Conclusion</title>
+<script src="https://artifacts-cdn.chatglm.site/https://cdn.tailwindcss.com" data-z-original-src="https://cdn.tailwindcss.com"></script>
+<link href="https://artifacts-cdn.chatglm.site/https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" data-z-original-href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="global.css">
+<style>
+  .slide-26 { width:1280px; height:720px; background:#0a0a0a; color:#fff; position:relative; overflow:hidden; padding:0; font-family:'Inter',sans-serif; }
+  .grid-bg { position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:48px 48px; }
+  .all-stripes { position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0px, transparent 22px, rgba(255,106,0,0.035) 22px, rgba(255,106,0,0.035) 23px),
+      repeating-linear-gradient(-45deg, transparent 0px, transparent 22px, rgba(255,106,0,0.025) 22px, rgba(255,106,0,0.025) 23px);
+    z-index:0; }
+  .br-glow { position:absolute; right:-200px; bottom:-200px; width:800px; height:800px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,106,0,0.28) 0%, rgba(255,106,0,0.05) 45%, transparent 70%); filter:blur(50px); z-index:1; pointer-events:none; animation: blob-breathe 5s ease-in-out infinite; }
+  .tl-glow { position:absolute; left:-150px; top:-150px; width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,106,0,0.18) 0%, transparent 60%); filter:blur(40px); z-index:1; pointer-events:none; animation: blob-breathe 5s ease-in-out infinite 2.5s; }
+  .scanlines { position:absolute; inset:0; z-index:2; pointer-events:none;
+    background-image:repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(255,106,0,0.022) 3px, rgba(255,106,0,0.022) 4px); }
+  .stage { position:relative; z-index:5; padding:0 72px; height:100%; display:flex; flex-direction:column; justify-content:center; gap:32px; }
+  .top-row { display:flex; align-items:center; gap:48px; }
+  .right-col { flex:1; display:flex; flex-direction:column; gap:24px; }
+  .mega-05 { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:340px; line-height:0.85; letter-spacing:-0.06em; color:#ff6a00;
+    text-shadow:0 0 40px rgba(255,106,0,0.65), 0 0 90px rgba(255,106,0,0.4), 0 0 180px rgba(255,106,0,0.2);
+    flex:0 0 auto; animation: glow-breathe 3.5s ease-in-out infinite; }
+  .chapter-title { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:80px; line-height:0.95; letter-spacing:-0.03em; color:#fff; animation: fade-up 0.8s ease-out both; }
+  .accent-bar-c { width:80px; height:3px; background:#ff6a00; box-shadow:0 0 14px rgba(255,106,0,0.7); }
+  .chapter-sub { font-family:'Inter',sans-serif; font-size:22px; line-height:1.4; color:rgba(255,255,255,0.7); max-width:520px; font-weight:300; animation: fade-up 0.8s ease-out 0.15s both; }
+
+  .decor-arrow { display:flex; align-items:center; gap:18px; margin-top:8px; animation: fade-up 0.8s ease-out 0.3s both; }
+  .arrow-svg { flex-shrink:0; }
+  .decor-meta { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.3); line-height:1.8; }
+  .decor-meta .acc { color:rgba(255,106,0,0.5); }
+</style>
+</head>
+<body>
+<div class="slide-26">
+  <div class="grid-bg" data-decor=""></div>
+  <div class="all-stripes" data-decor=""></div>
+  <div class="br-glow" data-decor=""></div>
+  <div class="tl-glow" data-decor=""></div>
+  <div class="scanlines" data-decor=""></div>
+
+  <div class="stage">
+    <div class="top-row">
+      <div class="right-col">
+        <h1 class="chapter-title">CONCLUSION</h1>
+        <div class="accent-bar-c" data-decor=""></div>
+        <p class="chapter-sub">So what did we learn from this?</p>
+        <div class="decor-arrow">
+          <svg class="arrow-svg" viewBox="0 0 80 80" width="64" height="64">
+
+            <line x1="8" y1="72" x2="72" y2="8" stroke="rgba(255,106,0,0.2)" stroke-width="1"></line>
+            <line x1="8" y1="56" x2="56" y2="8" stroke="rgba(255,106,0,0.35)" stroke-width="1"></line>
+            <line x1="8" y1="40" x2="40" y2="8" stroke="rgba(255,106,0,0.55)" stroke-width="1.5"></line>
+            <line x1="8" y1="72" x2="72" y2="72" stroke="rgba(255,106,0,0.2)" stroke-width="1"></line>
+            <line x1="8" y1="8" x2="8" y2="72" stroke="rgba(255,106,0,0.2)" stroke-width="1"></line>
+            <polyline points="56,16 64,8 72,16" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px rgba(255,106,0,0.6));"></polyline>
+            <line x1="64" y1="8" x2="64" y2="40" stroke="#ff6a00" stroke-width="2" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(255,106,0,0.6));" stroke-dasharray="3,3"></line>
+            <circle cx="20" cy="60" r="2" fill="rgba(255,106,0,0.5)"></circle>
+            <circle cx="36" cy="44" r="2" fill="rgba(255,106,0,0.6)"></circle>
+            <circle cx="52" cy="28" r="2" fill="rgba(255,106,0,0.7)"></circle>
+            <circle cx="64" cy="16" r="3" fill="#ff8c2b" style="filter:drop-shadow(0 0 4px rgba(255,106,0,0.6));"></circle>
+          </svg>
+          <div class="decor-meta">
+            <div>SECTION <span class="acc">05 / 05</span></div>
+            <div>CHAPTER <span class="acc">CONCLUSION</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mega-05">05</div>
+    </div>
+  </div>
+</div>
+
+<aside data-notes="" class="hidden">
+We close with predictions. This is the chapter most likely to be wrong, and I want to flag that up front. We will cover four things. First, the bottlenecks — what is actually in the way, and what lever lifts each one. Second, where the field should divert its attention — my view is that locomotion is solved and the open frontier is manipulation, especially contact-rich assembly and bimanual coordination. Third, who is leading the race — and the answer is that leadership fragments by axis, no single company wins everything. Fourth, the breakthroughs needed between today and ubiquity — tactile skin at scale, cross-embodiment transfer, actuator efficiency, and sub-hundred-millisecond latency. Each of these is being worked on by multiple well-funded teams. The question is sequencing, not invention.
+</aside>
+
+</body></html>

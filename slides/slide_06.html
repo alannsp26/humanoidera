@@ -1,0 +1,211 @@
+<html lang="en"><head>
+<style data-fouc-fix>html{visibility:hidden !important}body{opacity:0 !important}</style>
+<script data-fouc-fix>
+(function(){
+  var revealed = false;
+  function reveal(){
+    if(revealed) return;
+    revealed = true;
+    var s=document.querySelector('style[data-fouc-fix]');
+    if(s) s.parentNode.removeChild(s);
+    if(document.documentElement) document.documentElement.style.visibility='visible';
+    if(document.body) document.body.style.opacity='1';
+
+    try { parent.postMessage({type:'fonts-ready', src: location.href}, '*'); } catch(e){}
+    window.__fontsReady = true;
+  }
+
+  var fontsReady = false;
+  var windowLoaded = false;
+  function check(){ if(fontsReady && windowLoaded) reveal(); }
+
+  if(document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ fontsReady = true; check(); });
+  } else {
+    fontsReady = true;
+  }
+
+  window.addEventListener('load', function(){ windowLoaded = true; check(); });
+
+  if(document.fonts && document.fonts.load){
+    var fonts=['400 16px "Space Grotesk"','500 16px "Space Grotesk"','600 16px "Space Grotesk"','700 16px "Space Grotesk"','300 16px "Inter"','400 16px "Inter"','500 16px "Inter"','600 16px "Inter"','700 16px "Inter"','400 16px "JetBrains Mono"','500 16px "JetBrains Mono"','700 16px "JetBrains Mono"'];
+    Promise.all(fonts.map(function(f){ return document.fonts.load(f); })).then(function(){
+      if(document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function(){ fontsReady = true; check(); });
+      } else {
+        fontsReady = true; check();
+      }
+    }).catch(function(){ fontsReady = true; check(); });
+  }
+
+  setTimeout(reveal, 5000);
+})();
+</script>
+<meta charset="UTF-8">
+<title>Supply Chain Disconnect &amp; Cap Table Oligopoly</title>
+<script src="https://artifacts-cdn.chatglm.site/https://cdn.tailwindcss.com" data-z-original-src="https://cdn.tailwindcss.com"></script>
+<link href="https://artifacts-cdn.chatglm.site/https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" data-z-original-href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="global.css">
+<style>
+  .slide-6 { width:1280px; height:720px; background:#0a0a0a; color:#fff; position:relative; overflow:hidden; padding:16px 64px 14px; font-family:'Inter',sans-serif; }
+  .grid-bg { position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:48px 48px; }
+  .glow-br { position:absolute; right:-150px; bottom:-150px; width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,106,0,0.18) 0%, transparent 60%); filter:blur(40px); z-index:1; pointer-events:none; animation: blob-breathe 5s ease-in-out infinite; }
+  .scanlines { position:absolute; inset:0; z-index:2; pointer-events:none;
+    background-image:repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(255,106,0,0.022) 3px, rgba(255,106,0,0.022) 4px); }
+  .headline { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:44px; line-height:1.05; letter-spacing:-0.025em; color:#fff; position:relative; z-index:5; }
+  .pop { color:#ff6a00; text-shadow:0 0 22px rgba(255,106,0,0.6); }
+  .accent-bar-c { width:72px; height:3px; background:#ff6a00; box-shadow:0 0 12px rgba(255,106,0,0.7); margin:14px 0 20px; position:relative; z-index:5; }
+  .panels { position:relative; z-index:5; display:grid; grid-template-columns:1.15fr 1fr; gap:22px; }
+  .panel { padding:20px 24px; background:rgba(24,24,24,0.7); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,106,0,0.25); position:relative; }
+  .panel.accent { border-color:rgba(255,106,0,0.5); background:rgba(255,106,0,0.05); box-shadow:0 0 24px rgba(255,106,0,0.1); }
+  .panel::before, .panel::after { content:""; position:absolute; width:14px; height:14px; pointer-events:none; }
+  .panel::before { top:-1px; left:-1px; border-top:2px solid #ff6a00; border-left:2px solid #ff6a00; }
+  .panel::after { bottom:-1px; right:-1px; border-bottom:2px solid #ff6a00; border-right:2px solid #ff6a00; }
+
+  .hero-stat { margin-bottom:18px; }
+  .hero-val { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:64px; color:#ff6a00; line-height:0.9;
+    text-shadow:0 0 26px rgba(255,106,0,0.55), 0 0 60px rgba(255,106,0,0.3); letter-spacing:-0.05em; }
+  .hero-lbl { font-family:'Inter',sans-serif; font-size:16px; color:rgba(255,255,255,0.85); line-height:1.35; margin-top:8px; }
+
+  .ship-chart { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+  .ship-row { display:flex; align-items:center; gap:14px; }
+  .ship-label { font-family:'Inter',sans-serif; font-size:15px; color:rgba(255,255,255,0.9); min-width:150px; }
+  .ship-track { position:relative; flex:1; height:26px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:4px; overflow:hidden; }
+  .ship-fill { height:100%; background:linear-gradient(90deg, #ff6a00, #ff8c2b); box-shadow:0 0 12px rgba(255,106,0,0.45); border-radius:3px; display:flex; align-items:center; justify-content:flex-end; padding-right:12px; }
+  .ship-fill.us { background:linear-gradient(90deg, rgba(255,106,0,0.25), rgba(255,106,0,0.4)); }
+  .ship-val { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#fff; }
+  .ship-val-ext { position:absolute; left:8%; margin-left:10px; top:50%; transform:translateY(-50%); font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:rgba(255,255,255,0.85); white-space:nowrap; }
+
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  .stat-box { padding:14px 16px; background:rgba(255,255,255,0.03); border-left:3px solid rgba(255,106,0,0.5); box-sizing:border-box; }
+  .stat-box .v { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:38px; color:#ff8c2b; line-height:1;
+    text-shadow:0 0 16px rgba(255,106,0,0.4); }
+  .stat-box .l { font-family:'Inter',sans-serif; font-size:14px; color:rgba(255,255,255,0.85); margin-top:8px; line-height:1.35; }
+  .panel-forecast { margin-top:12px; font-family:'Inter',sans-serif; font-size:15px; color:rgba(255,255,255,0.6); font-style:italic; }
+
+  .spectrum-panel { position:relative; z-index:5; margin-top:10px; padding:10px 80px 10px;
+    background:rgba(24,24,24,0.6); backdrop-filter:blur(6px); border:1px solid rgba(255,106,0,0.25); box-sizing:border-box; }
+  .spectrum-panel::before { content:""; position:absolute; top:-1px; left:-1px; width:14px; height:14px; border-top:2px solid #ff6a00; border-left:2px solid #ff6a00; }
+  .spectrum-panel::after { content:""; position:absolute; bottom:-1px; right:-1px; width:14px; height:14px; border-bottom:2px solid #ff6a00; border-right:2px solid #ff6a00; }
+  .spectrum-title { position:absolute; top:10px; left:24px; z-index:10;
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:44px; color:#ff6a00;
+    text-shadow:0 0 22px rgba(255,106,0,0.6); line-height:1; }
+  .spectrum-prices { position:absolute; top:18px; right:24px; z-index:10;
+    font-family:'Inter',sans-serif; font-size:15px; color:rgba(255,255,255,0.6); font-style:italic; }
+  .spectrum-bar-wrap { position:relative; height:280px; }
+  .spectrum-bar { position:absolute; top:175px; left:0; right:0; height:36px;
+    background:linear-gradient(90deg, #ff6a00, rgba(255,106,0,0.85), rgba(255,106,0,0.55)); border-radius:4px;
+    box-shadow:0 0 28px rgba(255,106,0,0.65), 0 0 56px rgba(255,106,0,0.35), inset 0 0 12px rgba(255,255,255,0.15); }
+  .spectrum-marker { position:absolute; width:2px; background:#fff;
+    box-shadow:0 0 10px rgba(255,255,255,0.85), 0 0 18px rgba(255,255,255,0.45); }
+  .spectrum-marker.t1 { top:-12px; height:12px; }
+  .spectrum-marker.t1 .m-label { bottom:14px; }
+  .spectrum-marker.t1 .m-name { bottom:44px; }
+  .spectrum-marker.t2 { top:-68px; height:68px; }
+  .spectrum-marker.t2 .m-label { bottom:72px; }
+  .spectrum-marker.t2 .m-name { bottom:98px; }
+  .spectrum-marker.t3 { top:-126px; height:126px; }
+  .spectrum-marker.t3 .m-label { bottom:128px; }
+  .spectrum-marker.t3 .m-name { bottom:154px; }
+  .spectrum-marker.b1 { top:36px; height:12px; }
+  .spectrum-marker.b1 .m-label { top:14px; }
+  .spectrum-marker.b1 .m-name { top:42px; }
+  .spectrum-marker .line-cross { position:absolute; left:0; top:0; width:2px; height:36px; background:#fff;
+    box-shadow:0 0 10px rgba(255,255,255,0.85), 0 0 18px rgba(255,255,255,0.45); }
+  .spectrum-marker.t1 .line-cross { top:12px; }
+  .spectrum-marker.t2 .line-cross { top:68px; }
+  .spectrum-marker.t3 .line-cross { top:126px; }
+  .spectrum-marker.b1 .line-cross { top:-36px; }
+  .spectrum-marker .m-label { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap;
+    font-family:'Inter',sans-serif; font-size:16px; color:rgba(255,255,255,0.78);
+    text-shadow:0 0 8px rgba(0,0,0,0.8); }
+  .spectrum-marker .m-name { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap;
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:18px; color:#fff;
+    text-shadow:0 0 12px rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+<div class="slide-6">
+  <div class="grid-bg" data-decor=""></div>
+  <div class="glow-br" data-decor=""></div>
+  <div class="scanlines" data-decor=""></div>
+
+  <h1 class="headline">A diverse market <span class="pop">full of potential.</span></h1>
+  <div class="accent-bar-c" data-decor=""></div>
+
+  <div class="panels">
+
+    <div class="panel accent">
+      <div class="hero-stat">
+        <div class="hero-val">18,000</div>
+        <div class="hero-lbl">Units shipped globally</div>
+      </div>
+      <div class="ship-chart">
+        <div class="ship-row">
+          <div class="ship-label">Unitree</div>
+          <div class="ship-track"><div class="ship-fill anim-bar" style="width:100%;"><span class="ship-val">5,500</span></div></div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-label">AgiBot</div>
+          <div class="ship-track"><div class="ship-fill anim-bar" style="width:94%; animation-delay:0.1s;"><span class="ship-val">5,168</span></div></div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-label">UBTech</div>
+          <div class="ship-track"><div class="ship-fill anim-bar" style="width:19.6%; animation-delay:0.15s;"><span class="ship-val">1,079</span></div></div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-label">US combined</div>
+          <div class="ship-track"><div class="ship-fill us anim-bar" style="width:8%; animation-delay:0.2s;"></div><span class="ship-val-ext">~450</span></div>
+        </div>
+      </div>
+      <div class="panel-forecast">from State of Robotics 2026</div>
+    </div>
+
+    <div class="panel">
+      <div class="hero-stat">
+        <div class="hero-val">US$38B</div>
+        <div class="hero-lbl">2035 predicted Total Addressable Market (TAM)</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="v">1.4M</div>
+          <div class="l">Annual unit shipments by 2035</div>
+        </div>
+        <div class="stat-box">
+          <div class="v">4%</div>
+          <div class="l">US labor shortage resolved by 2030</div>
+        </div>
+      </div>
+      <div class="panel-forecast">from Goldman Sachs' forecast (2025)</div>
+    </div>
+  </div>
+
+  <div class="spectrum-panel">
+    <div class="spectrum-title">Humanoid Robot Price</div>
+    <div class="spectrum-prices">(Prices in USD)</div>
+    <div class="spectrum-bar-wrap">
+      <div class="spectrum-bar">
+        <div class="spectrum-marker t1" style="left:0%;"><span class="m-label">$10.5K</span><span class="m-name">Unitree R1 EDU</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker b1" style="left:10.65%;"><span class="m-label">$13.5K</span><span class="m-name">Unitree G1</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker t1" style="left:27.32%;"><span class="m-label">$20K</span><span class="m-name">1x Neo</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker b1" style="left:35.06%;"><span class="m-label">$24K</span><span class="m-name">AgiBot X2</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker t2" style="left:39.26%;"><span class="m-label">$26.5K</span><span class="m-name">EngineAI T800</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker t1" style="left:44.38%;"><span class="m-label" style="margin-left:4px;">$29.9K</span><span class="m-name" style="margin-left:4px;">Unitree H2</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker t3" style="left:50.44%;"><span class="m-label" style="bottom:72px; left:6px; transform:translateX(0);">$34.5K</span><span class="m-name" style="bottom:98px; left:6px; transform:translateX(0);">Neura 4NE1 Mini Pro</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker b1" style="left:61.24%;"><span class="m-label">$44.5K</span><span class="m-name">AgiBot A2 Lite</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker t1" style="left:95.58%;"><span class="m-label">$100K</span><span class="m-name">Unitree H2 Plus</span><div class="line-cross"></div></div>
+        <div class="spectrum-marker b1" style="left:100%;"><span class="m-label">$111K</span><span class="m-name">Neura 4NE1</span><div class="line-cross"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside data-notes="" class="hidden">
+Two structural realities define the practical business landscape. First, the supply-chain disconnect. Global humanoid shipments hit roughly eighteen thousand units — a five-hundred-and-eight-percent spike from three thousand the previous year. But the execution is highly asymmetrical. While the West raises massive dollar amounts per company, Chinese firms accounted for seventy-four to ninety percent of physical installations. Unitree shipped fifty-five hundred units. AgiBot shipped fifty-one hundred sixty-eight, capturing thirty-nine percent global share. Tesla, Figure, and Agility combined deployed only about four hundred fifty units — predominantly closed internal pilots. Second, the cap-table oligopoly. The window for new robotics startups has structurally closed. Out of over one hundred seventy monitored firms globally, just six market leaders hold seventy-eight percent of all global equity deployed. The late-stage pipeline has dried up early opportunities. New entrants face a steep barrier to entry against these capital war chests.
+</aside>
+
+</body></html>

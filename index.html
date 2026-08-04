@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Humanoid Era — Web Deck</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.tailwindcss.com">
+<link rel="preconnect" href="https://artifacts-cdn.chatglm.site">
+<link rel="preconnect" href="https://sfile.chatglm.cn">
+
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="preload" as="image" href="slides/assets/images/slide_01_1.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_03_1.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_23_1.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_26_1.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_02_1.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_02_2.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_02_3.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_02_4.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_02_5.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_02_6.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_02_7.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_24_1.png">
+<link rel="preload" as="image" href="slides/assets/images/slide_24_2.png">
+
+<link rel="preload" as="video" href="slides/assets/videos/slide_11_1.mp4">
+
+<link rel="preload" as="style" href="slides/global.css">
+
+<link rel="preload" as="script" href="https://cdn.tailwindcss.com">
+<link rel="preload" as="script" href="https://artifacts-cdn.chatglm.site/https://cdn.tailwindcss.com">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050505;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+    background: #0a0a0a;
+    box-shadow: 0 0 80px rgba(255, 106, 0, 0.15), 0 30px 80px rgba(0,0,0,0.8);
+  }
+
+  @media (max-aspect-ratio: 16/9) {
+    #stage { transform: scale(calc(100vw / 1280)); }
+  }
+  @media (min-aspect-ratio: 16/9) {
+    #stage { transform: scale(calc(100vh / 720)); }
+  }
+
+  .slide-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    border: 0;
+    background: #0a0a0a;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.18s ease;
+  }
+  .slide-frame.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  #progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    z-index: 100;
+  }
+  #progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6a00, #ff8c2b);
+    box-shadow: 0 0 16px rgba(255,106,0,0.8);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15,15,15,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,106,0,0.25);
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  #controls button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  #controls button:hover {
+    background: rgba(255,106,0,0.2);
+    border-color: #ff6a00;
+    color: #ff8c2b;
+    box-shadow: 0 0 12px rgba(255,106,0,0.4);
+  }
+  #controls .wide {
+    width: auto;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  #counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #ff8c2b;
+    min-width: 75px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .clickzone {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 12%;
+    z-index: 50;
+    cursor: pointer;
+  }
+  #zone-prev { left: 0; }
+  #zone-next { right: 0; }
+  .clickzone::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    border-top: 2px solid rgba(255,255,255,0.15);
+    border-right: 2px solid rgba(255,255,255,0.15);
+    transform: translateY(-50%) rotate(-135deg);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  #zone-prev::after { left: 20px; transform: translateY(-50%) rotate(-135deg); }
+  #zone-next::after { right: 20px; transform: translateY(-50%) rotate(45deg); }
+  #zone-prev:hover::after, #zone-next:hover::after { opacity: 0.6; }
+
+  #overview {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,5,5,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 60px 30px 100px;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  #overview.open { display: block; opacity: 1; }
+  #overview h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 32px;
+    letter-spacing: -0.02em;
+  }
+  #overview h2 span { color: #ff6a00; }
+  #overview .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  #overview .thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #0a0a0a;
+    transition: all 0.2s;
+  }
+  #overview .thumb:hover {
+    border-color: #ff6a00;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(255,106,0,0.3);
+  }
+  #overview .thumb.current {
+    border-color: #ff6a00;
+    box-shadow: 0 0 24px rgba(255,106,0,0.5);
+  }
+  #overview .thumb iframe {
+    width: 1280px;
+    height: 720px;
+    transform: scale(0.203125);
+    transform-origin: top left;
+    border: 0;
+    pointer-events: none;
+  }
+  #overview .thumb-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    color: #ff8c2b;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 18px 8px 6px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  #hint {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    background: rgba(15,15,15,0.8);
+    backdrop-filter: blur(10px);
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+    z-index: 100;
+    font-family: 'JetBrains Mono', monospace;
+    transition: opacity 0.5s;
+  }
+  #hint kbd {
+    background: rgba(255,106,0,0.15);
+    border: 1px solid rgba(255,106,0,0.4);
+    border-radius: 3px;
+    padding: 1px 6px;
+    color: #ff8c2b;
+    margin: 0 1px;
+    font-size: 10px;
+  }
+
+  #splash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1a0d00 0%, #050505 70%);
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.8s;
+  }
+  #splash.fade { opacity: 0; pointer-events: none; }
+  #splash .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #ff6a00;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+  #splash h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 96px);
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  #splash h1 span {
+    color: #ff6a00;
+    text-shadow: 0 0 60px rgba(255,106,0,0.6);
+  }
+  #splash .meta {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    margin-bottom: 48px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+  }
+  #splash .enter {
+    color: #ff6a00;
+    border: 2px solid #ff6a00;
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,106,0,0.7); }
+    50% { box-shadow: 0 0 0 24px rgba(255,106,0,0); }
+  }
+
+  #splash-loader {
+    width: 360px;
+    max-width: 80vw;
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  #splash-loader-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  #splash-loader-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6a00, #ff8c2b);
+    box-shadow: 0 0 12px rgba(255,106,0,0.7);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  #splash-loader-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,140,43,0.7);
+    letter-spacing: 0.15em;
+  }
+
+  body.hide-overlay #progress-track,
+  body.hide-overlay #slide-title,
+  body.hide-overlay #hint,
+  body.hide-overlay #controls,
+  body.hide-overlay #zone-prev,
+  body.hide-overlay #zone-next,
+  body.hide-overlay #ambient {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+  }
+
+  #ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,106,0,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255,106,0,0.04) 0%, transparent 50%);
+  }
+
+  #slide-title {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  #slide-title.show { opacity: 1; }
+
+  @media (max-width: 700px) {
+    #hint { display: none; }
+    #slide-title { display: none; }
+    #controls { gap: 6px; padding: 6px 10px; }
+    #controls button { width: 28px; height: 28px; font-size: 12px; }
+    #counter { font-size: 11px; min-width: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ambient"></div>
+
+<div id="preloader" aria-hidden="true" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
+
+  <span style="font-family:'Space Grotesk',sans-serif;font-weight:400;">AaBbCcDd0123</span>
+  <span style="font-family:'Space Grotesk',sans-serif;font-weight:500;">AaBbCcDd0123</span>
+  <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;">AaBbCcDd0123</span>
+  <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;">AaBbCcDd0123</span>
+  <span style="font-family:'Inter',sans-serif;font-weight:300;">AaBbCcDd0123</span>
+  <span style="font-family:'Inter',sans-serif;font-weight:400;">AaBbCcDd0123</span>
+  <span style="font-family:'Inter',sans-serif;font-weight:500;">AaBbCcDd0123</span>
+  <span style="font-family:'Inter',sans-serif;font-weight:600;">AaBbCcDd0123</span>
+  <span style="font-family:'Inter',sans-serif;font-weight:700;">AaBbCcDd0123</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-weight:400;">AaBbCcDd0123</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-weight:500;">AaBbCcDd0123</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-weight:700;">AaBbCcDd0123</span>
+
+  <img src="slides/assets/images/slide_01_1.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_03_1.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_23_1.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_26_1.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_02_1.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_02_2.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_02_3.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_02_4.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_02_5.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_02_6.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_02_7.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_24_1.png" alt="" width="1" height="1">
+  <img src="slides/assets/images/slide_24_2.png" alt="" width="1" height="1">
+
+  <video src="slides/assets/videos/slide_11_1.mp4" preload="metadata" muted></video>
+</div>
+
+<div id="splash">
+  <div class="eyebrow">Industry Overview Presentation</div>
+  <h1>The <span>Humanoid</span> Era</h1>
+  <div class="meta">Alan Nguyen — AI and Data Team</div>
+  <div class="enter">Enter Deck</div>
+  <div id="splash-loader">
+    <div id="splash-loader-track"><div id="splash-loader-fill"></div></div>
+    <div id="splash-loader-text">Loading slides... 0/28</div>
+  </div>
+</div>
+
+<div id="progress-track"><div id="progress-fill" style="width: 0%"></div></div>
+
+<div id="slide-title"></div>
+
+<div id="hint">
+  <kbd>←</kbd><kbd>→</kbd> nav &nbsp;·&nbsp; <kbd>Space</kbd> next &nbsp;·&nbsp; <kbd>O</kbd> overview &nbsp;·&nbsp; <kbd>F</kbd> fullscreen &nbsp;·&nbsp; <kbd>H</kbd> hide UI &nbsp;·&nbsp; <kbd>Esc</kbd> exit
+</div>
+
+<div id="deck">
+  <div id="stage"></div>
+</div>
+
+<div id="zone-prev" class="clickzone" onclick="prev()"></div>
+<div id="zone-next" class="clickzone" onclick="next()"></div>
+
+<div id="controls">
+  <button onclick="prev()" title="Previous (←)">‹</button>
+  <span id="counter">01 / 34</span>
+  <button onclick="next()" title="Next (→)">›</button>
+  <button class="wide" onclick="toggleOverview()" title="Overview (O)">▦ Overview</button>
+  <button class="wide" onclick="toggleFullscreen()" title="Fullscreen (F)">⤢ Fullscreen</button>
+  <button class="wide" onclick="toggleOverlay()" title="Hide overlay (H)" id="overlay-btn">◐ Hide UI</button>
+</div>
+
+<div id="overview">
+  <h2>All <span>34 Slides</span> · click to jump</h2>
+  <div class="grid" id="overview-grid"></div>
+</div>
+
+<script>
+const TOTAL = 28;
+let current = -1;
+let started = false;
+const slides = [];
+
+for (let i = 1; i <= TOTAL; i++) {
+  const num = String(i).padStart(2, '0');
+  slides.push(`slides/slide_${num}.html`);
+}
+
+const stage = document.getElementById('stage');
+const frames = [];
+const loaded = new Array(TOTAL).fill(false);
+const fontsReady = new Array(TOTAL).fill(false);
+slides.forEach((src, idx) => {
+  const iframe = document.createElement('iframe');
+  iframe.className = 'slide-frame';
+  iframe.dataset.idx = idx;
+
+  iframe.loading = 'lazy';
+  stage.appendChild(iframe);
+  frames.push(iframe);
+});
+
+function ensureLoaded(idx) {
+  if (idx < 0 || idx >= TOTAL) return false;
+  if (loaded[idx]) return false;
+  frames[idx].src = slides[idx];
+  loaded[idx] = true;
+  // V4.7: inject keydown forwarder so parent's hotkeys (a/d/r/arrows) work even when iframe has focus
+  frames[idx].addEventListener('load', function onLoad() {
+    frames[idx].removeEventListener('load', onLoad);
+    try {
+      const doc = frames[idx].contentDocument;
+      if (!doc) return;
+      const s = doc.createElement('script');
+      s.textContent = `
+        document.addEventListener('keydown', function(e) {
+          if (['a','A','d','D','r','R','ArrowLeft','ArrowRight','PageUp','PageDown',' ','Home','End','o','O','f','F','h','H','Escape'].includes(e.key)) {
+            e.preventDefault();
+            parent.document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, keyCode: e.keyCode, which: e.which, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey }));
+          }
+        });
+      `;
+      doc.body.appendChild(s);
+    } catch(e) {}
+  });
+  return true;
+}
+
+function preloadSilently(idx) {
+  if (idx < 0 || idx >= TOTAL) return;
+  ensureLoaded(idx);
+}
+
+function whenFontsReady(idx, timeoutMs = 6000) {
+  if (idx < 0 || idx >= TOTAL) return Promise.resolve();
+  if (fontsReady[idx]) return Promise.resolve();
+  return new Promise(resolve => {
+    let resolved = false;
+    const check = setInterval(() => {
+      if (fontsReady[idx] && !resolved) {
+        resolved = true;
+        clearInterval(check);
+        clearTimeout(safety);
+        resolve();
+      }
+    }, 50);
+    const safety = setTimeout(() => {
+      if (!resolved) {
+        resolved = true;
+        clearInterval(check);
+        console.log(`[deck] slide ${idx+1} fonts timeout — revealing anyway`);
+        resolve();
+      }
+    }, timeoutMs);
+  });
+}
+
+const PARENT_FONTS = [
+  '400 16px "Space Grotesk"', '500 16px "Space Grotesk"',
+  '600 16px "Space Grotesk"', '700 16px "Space Grotesk"',
+  '300 16px "Inter"', '400 16px "Inter"', '500 16px "Inter"',
+  '600 16px "Inter"', '700 16px "Inter"',
+  '400 16px "JetBrains Mono"', '500 16px "JetBrains Mono"', '700 16px "JetBrains Mono"',
+  '400 16px "Caveat"', '500 16px "Caveat"', '600 16px "Caveat"', '700 16px "Caveat"'
+];
+let parentFontsReady = false;
+if (document.fonts && document.fonts.load) {
+  Promise.all(PARENT_FONTS.map(f => document.fonts.load(f)))
+    .then(() => { parentFontsReady = true; console.log('[deck] parent fonts ready'); })
+    .catch(() => { parentFontsReady = true; });
+
+  setTimeout(() => { parentFontsReady = true; }, 3000);
+} else {
+  parentFontsReady = true;
+}
+
+let slidesPreloaded = 0;
+let allSlidesPreloaded = false;
+
+function preloadAllSlides() {
+  console.log('[deck] preloading all 36 slides in background...');
+  for (let i = 0; i < TOTAL; i++) {
+    ensureLoaded(i);
+  }
+}
+
+function updatePreloadProgress() {
+  const pct = Math.round((slidesPreloaded / TOTAL) * 100);
+
+  const loaderFill = document.getElementById('splash-loader-fill');
+  if (loaderFill) {
+    loaderFill.style.width = pct + '%';
+  }
+
+  const loaderText = document.getElementById('splash-loader-text');
+  if (loaderText) {
+    loaderText.textContent = `Loading slides... ${slidesPreloaded}/${TOTAL}`;
+  }
+
+  const splashEnter = document.querySelector('#splash .enter');
+  if (splashEnter && slidesPreloaded < TOTAL) {
+    splashEnter.textContent = `Loading... ${slidesPreloaded}/${TOTAL}`;
+  }
+  if (slidesPreloaded >= TOTAL && !allSlidesPreloaded) {
+    allSlidesPreloaded = true;
+    console.log('[deck] all slides preloaded ✓');
+    if (splashEnter) splashEnter.textContent = 'Enter Deck';
+    if (loaderText) loaderText.textContent = 'Ready — click to enter';
+  }
+}
+
+function toggleOverlay() {
+  document.body.classList.toggle('hide-overlay');
+  const btn = document.getElementById('overlay-btn');
+  if (btn) {
+    const hidden = document.body.classList.contains('hide-overlay');
+    btn.textContent = hidden ? '◑ Show UI' : '◐ Hide UI';
+  }
+}
+
+window.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'fonts-ready') {
+
+    const src = e.data.src;
+    for (let i = 0; i < TOTAL; i++) {
+
+      const matches = (src && frames[i].src && src.includes(slides[i])) ||
+                      (frames[i].contentWindow === e.source);
+      if (matches) {
+        if (!fontsReady[i]) {
+          fontsReady[i] = true;
+          slidesPreloaded++;
+          console.log(`[deck] slide ${i+1} fonts ready (${slidesPreloaded}/${TOTAL})`);
+          updatePreloadProgress();
+        }
+        break;
+      }
+    }
+  }
+});
+
+setTimeout(() => {
+  preloadAllSlides();
+}, 500);
+
+document.getElementById('splash').addEventListener('click', () => {
+  const enter = () => {
+    document.getElementById('splash').classList.add('fade');
+    setTimeout(() => {
+      document.getElementById('splash').style.display = 'none';
+    }, 800);
+    if (!started) {
+      started = true;
+      // V4.3: reset all animation states when deck is opened
+      resetAllAnimState();
+      showSlide(0, true);
+    }
+  };
+
+  if (parentFontsReady) {
+    enter();
+  } else {
+
+    const splashEnter = document.querySelector('#splash .enter');
+    if (splashEnter) splashEnter.textContent = 'Loading fonts...';
+    const waitInterval = setInterval(() => {
+      if (parentFontsReady) {
+        clearInterval(waitInterval);
+        if (splashEnter) splashEnter.textContent = 'Enter Deck';
+        enter();
+      }
+    }, 50);
+  }
+});
+
+function showSlide(idx, force = false) {
+  if (idx < 0 || idx >= TOTAL) return;
+  if (idx === current && !force) return;
+
+  const oldIdx = current;
+  current = idx;
+
+  if (oldIdx >= 0 && oldIdx !== idx) {
+    try {
+      frames[oldIdx].contentWindow.postMessage({ type: 'pause' }, '*');
+    } catch(e) {}
+    frames[oldIdx].classList.remove('active');
+
+  }
+
+  ensureLoaded(idx);
+
+  whenFontsReady(idx).then(() => {
+    frames[idx].classList.add('active');
+  });
+
+  if (loaded[idx] && fontsReady[idx]) {
+    setTimeout(() => {
+      try {
+        frames[idx].contentWindow.postMessage({ type: 'replay' }, '*');
+      } catch(e) {}
+    }, 50);
+  }
+
+  // V4.3: restore animation state for this slide (so navigating back preserves effects)
+  const animKey = `anim_count_slide_${String(idx + 1).padStart(2, '0')}`;
+  const animCount = parseInt(sessionStorage.getItem(animKey) || '0', 10);
+  if (animCount > 0) {
+    setTimeout(() => {
+      try {
+        frames[idx].contentWindow.postMessage({ type: 'anim-restore', count: animCount }, '*');
+      } catch(e) {}
+    }, 150);
+  }
+
+  preloadSilently(idx + 1);
+  preloadSilently(idx + 2);
+  preloadSilently(idx + 3);
+
+  preloadSilently(idx - 1);
+
+  document.getElementById('counter').textContent =
+    `${String(idx + 1).padStart(2, '0')} / ${String(TOTAL).padStart(2, '0')}`;
+
+  document.getElementById('progress-fill').style.width =
+    `${((idx + 1) / TOTAL) * 100}%`;
+
+  history.replaceState(null, '', `#slide-${idx + 1}`);
+
+  document.querySelectorAll('#overview .thumb').forEach((t, i) => {
+    t.classList.toggle('current', i === idx);
+  });
+
+  const titleEl = document.getElementById('slide-title');
+  titleEl.textContent = `SLIDE ${String(idx + 1).padStart(2, '0')} / ${String(TOTAL).padStart(2, '0')}`;
+  titleEl.classList.add('show');
+  clearTimeout(window._titleTimer);
+  window._titleTimer = setTimeout(() => titleEl.classList.remove('show'), 1800);
+}
+
+function next() { showSlide(current + 1); }
+function prev() { showSlide(current - 1); }
+function go(idx) { showSlide(idx); }
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(e => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+let overviewBuilt = false;
+function toggleOverview() {
+  const ov = document.getElementById('overview');
+  if (ov.classList.contains('open')) {
+    ov.classList.remove('open');
+    return;
+  }
+
+  if (!overviewBuilt) {
+    const grid = document.getElementById('overview-grid');
+    grid.innerHTML = '';
+    slides.forEach((src, idx) => {
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      if (idx === current) thumb.classList.add('current');
+
+      const tFrame = document.createElement('iframe');
+      tFrame.src = src;
+      tFrame.loading = 'lazy';
+      thumb.appendChild(tFrame);
+
+      const label = document.createElement('div');
+      label.className = 'thumb-label';
+      label.textContent = `Slide ${String(idx + 1).padStart(2, '0')}`;
+      thumb.appendChild(label);
+
+      thumb.onclick = () => {
+        ov.classList.remove('open');
+        showSlide(idx);
+      };
+
+      grid.appendChild(thumb);
+    });
+    overviewBuilt = true;
+  } else {
+
+    document.querySelectorAll('#overview .thumb').forEach((t, i) => {
+      t.classList.toggle('current', i === current);
+    });
+  }
+
+  ov.classList.add('open');
+}
+
+// === V4.3: Global animation hotkey system ===
+// 'a' = advance animation on current slide, 'r' = reset current slide's animation.
+// State is stored per-slide in sessionStorage (resets when tab/window closes AND when deck is opened).
+// Each slide's iframe listens for {type:'anim-advance', count:N} and {type:'anim-restore', count:N}.
+//
+// V4.8: Per-slide max-step cap. When count >= max, 'a' no longer increments.
+//       Backtrack ('d') still works normally — can decrement from max back to 0.
+//       Map is keyed by 0-indexed slide position (current). Add entries when adding animated slides.
+const SLIDE_ANIM_MAX = {
+  10: 15,  // slide_11.html — V4.11: 16 actions (indices 0-15); 'A' advances to next, 'D' backtracks
+  11: 4,   // slide_12.html — ANIM_BLUR_STEP=4 (FG, MD, 3x BG, blur)
+  23: 2,   // slide_24.html — 2-step panel reveal (battery weight, solution)
+};
+function getSlideMaxAnim(slideIdx) {
+  return SLIDE_ANIM_MAX[slideIdx] || 0;
+}
+
+function getAnimKey(slideIdx) {
+  return `anim_count_slide_${String(slideIdx + 1).padStart(2, '0')}`;
+}
+
+function resetAllAnimState() {
+  const keysToRemove = [];
+  for (let i = 0; i < sessionStorage.length; i++) {
+    const key = sessionStorage.key(i);
+    if (key && key.startsWith('anim_count_slide_')) {
+      keysToRemove.push(key);
+    }
+  }
+  keysToRemove.forEach(k => sessionStorage.removeItem(k));
+}
+
+function advanceAnim() {
+  if (!started || current < 0) return;
+  const key = getAnimKey(current);
+  let count = parseInt(sessionStorage.getItem(key) || '0', 10);
+  // V4.8: cap at slide's max anim step — don't increment past last animation.
+  //       Slides with no anims (max=0) won't accumulate count either.
+  const max = getSlideMaxAnim(current);
+  if (count >= max) return;
+  count++;
+  sessionStorage.setItem(key, String(count));
+  try {
+    frames[current].contentWindow.postMessage({ type: 'anim-advance', count: count }, '*');
+  } catch(e) {}
+}
+
+function resetAnim() {
+  if (!started || current < 0) return;
+  const key = getAnimKey(current);
+  sessionStorage.removeItem(key);
+  try {
+    frames[current].contentWindow.postMessage({ type: 'anim-restore', count: 0 }, '*');
+  } catch(e) {}
+}
+
+function backtrackAnim() {
+  if (!started || current < 0) return;
+  const key = getAnimKey(current);
+  let count = parseInt(sessionStorage.getItem(key) || '0', 10);
+  if (count <= 0) return;
+  count--;
+  if (count <= 0) {
+    sessionStorage.removeItem(key);
+  } else {
+    sessionStorage.setItem(key, String(count));
+  }
+  try {
+    frames[current].contentWindow.postMessage({ type: 'anim-restore', count: count }, '*');
+  } catch(e) {}
+}
+
+document.addEventListener('keydown', (e) => {
+
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+  switch(e.key) {
+    case 'ArrowRight':
+    case 'PageDown':
+      e.preventDefault();
+      next();
+      break;
+    case ' ':
+      e.preventDefault();
+      if (!started) {
+        document.getElementById('splash').click();
+      } else {
+        next();
+      }
+      break;
+    case 'ArrowLeft':
+    case 'PageUp':
+      e.preventDefault();
+      prev();
+      break;
+    case 'Home':
+      e.preventDefault();
+      go(0);
+      break;
+    case 'End':
+      e.preventDefault();
+      go(TOTAL - 1);
+      break;
+    case 'o':
+    case 'O':
+      toggleOverview();
+      break;
+    case 'f':
+    case 'F':
+      toggleFullscreen();
+      break;
+    case 'h':
+    case 'H':
+      toggleOverlay();
+      break;
+    case 'a':
+    case 'A':
+      e.preventDefault();
+      advanceAnim();
+      break;
+    case 'd':
+    case 'D':
+      e.preventDefault();
+      backtrackAnim();
+      break;
+    case 'r':
+    case 'R':
+      e.preventDefault();
+      resetAnim();
+      break;
+    case 'Escape':
+      document.getElementById('overview').classList.remove('open');
+      break;
+  }
+});
+
+if (location.hash) {
+  const match = location.hash.match(/slide-(\d+)/);
+  if (match) {
+    const idx = parseInt(match[1]) - 1;
+    if (idx >= 0 && idx < TOTAL) {
+
+      document.getElementById('splash').click();
+      setTimeout(() => showSlide(idx, true), 900);
+    }
+  }
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === ' ' && e.target === document.body) e.preventDefault();
+});
+</script>
+</body>
+</html>

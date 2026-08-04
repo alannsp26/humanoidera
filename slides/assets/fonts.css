@@ -1,0 +1,127 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/SpaceGrotesk-400-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/SpaceGrotesk-500-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/SpaceGrotesk-600-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/SpaceGrotesk-700-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  src: url('fonts/Inter-300-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/Inter-400-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/Inter-500-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/Inter-600-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/Inter-700-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/JetBrainsMono-400-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/JetBrainsMono-500-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/JetBrainsMono-700-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/Caveat-400-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/Caveat-500-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/Caveat-600-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/Caveat-700-d41d8cd9.woff2') format('woff2');
+  unicode-range: ;
+}
